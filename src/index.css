@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* ========================================
+   Emerald Suites — Design System (Tailwind v4)
+   ======================================== */
+
+@theme {
+  /* Brand Colors */
+  --color-emerald-deep: #0D5C46;
+  --color-emerald-light: #0F7B5F;
+  --color-emerald-faint: #E8F5F0;
+  --color-terracotta: #C4552B;
+  --color-terracotta-dark: #A3431F;
+  --color-terracotta-light: #D9755A;
+  --color-gold: #D9A441;
+  --color-gold-light: #E5BD6B;
+  --color-cream: #F9F6F0;
+  --color-charcoal: #1E1E1E;
+  --color-warm-gray: #6B6B6B;
+  --color-light-gray: #E8E4DE;
+  --color-border: #D4CFC7;
+
+  /* Fonts */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-accent: "Poppins", system-ui, sans-serif;
+}
+
+/* ========================================
+   Base styles
+   ======================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* African-inspired subtle geometric pattern for section backgrounds */
+.pattern-bg {
+  background-image:
+    linear-gradient(30deg, transparent 48%, rgba(13, 92, 70, 0.03) 48%, rgba(13, 92, 70, 0.03) 52%, transparent 52%),
+    linear-gradient(-30deg, transparent 48%, rgba(13, 92, 70, 0.03) 48%, rgba(13, 92, 70, 0.03) 52%, transparent 52%);
+  background-size: 40px 40px;
+}
+
+/* Denser pattern variant */
+.pattern-bg-dense {
+  background-image:
+    linear-gradient(60deg, transparent 46%, rgba(13, 92, 70, 0.04) 46%, rgba(13, 92, 70, 0.04) 54%, transparent 54%),
+    linear-gradient(-60deg, transparent 46%, rgba(13, 92, 70, 0.04) 46%, rgba(13, 92, 70, 0.04) 54%, transparent 54%),
+    linear-gradient(0deg, transparent 48%, rgba(217, 164, 65, 0.02) 48%, rgba(217, 164, 65, 0.02) 52%, transparent 52%);
+  background-size: 24px 24px;
+}
+
+/* ========================================
+   Custom scrollbar
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-warm-gray);
+}
+
+/* Hide scrollbar for carousels / horizontal scroll areas */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ========================================
+   Image hover zoom (use inside .group)
+   ======================================== */
+
+.img-zoom {
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.group:hover .img-zoom {
+  transform: scale(1.05);
+}
+
+/* ========================================
+   Focus styles
+   ======================================== */
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--color-emerald-deep);
+  outline-offset: 1px;
+}
+
+/* ========================================
+   Gradient overlays for hero / image sections
+   ======================================== */
+
+.hero-gradient {
+  background: linear-gradient(
+    to bottom,
+    rgba(30, 30, 30, 0.55) 0%,
+    rgba(13, 92, 70, 0.4) 60%,
+    rgba(13, 92, 70, 0.7) 100%
+  );
+}
+
+.card-gradient {
+  background: linear-gradient(
+    to top,
+    rgba(30, 30, 30, 0.75) 0%,
+    rgba(30, 30, 30, 0.2) 50%,
+    transparent 100%
+  );
+}
